@@ -5,7 +5,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site.site_name }}{% endblock %}</title>
+  <meta name="description" content="{{ site.tagline }} {{ site.disclaimer }}">
+
+  {# Sharing card: WhatsApp, Discord, LinkedIn and X need full https:// addresses #}
+  {% with origin=request.scheme|add:"://"|add:request.get_host %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.site_name }}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} · {% elif text.title %}{{ text.title }} · {% endif %}{{ site.site_name }}">
+  <meta property="og:description" content="{{ site.tagline }} {{ site.disclaimer }}">
+  <meta property="og:url" content="{{ origin }}{{ request.path }}">
+  <meta property="og:image" content="{{ origin }}{% static 'portal/img/share-card.jpg' %}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endwith %}
+
   <link rel="icon" href="{% static 'portal/img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'portal/img/apple-touch-icon.png' %}">
 
   <script>
     (function () {
